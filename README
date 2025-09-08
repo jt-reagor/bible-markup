@@ -1,0 +1,6 @@
+You know the drill
+
+1. Create .env in root directory
+2. Add your esv api token as ESV_API_TOKEN="{your_token_here}"
+3. npm i
+4. npm run dev
