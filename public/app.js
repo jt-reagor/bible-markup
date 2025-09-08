@@ -195,6 +195,8 @@ clearBtn.addEventListener("click", () => {
 
 // Keyboard shortcuts
 window.addEventListener("keydown", (e) => {
+  const active = document.activeElement;
+  if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) return;
   if (e.key.toLowerCase() === "p") setTool("pen");
   if (e.key.toLowerCase() === "h") setTool("highlighter");
   if (e.key.toLowerCase() === "e") setTool("eraser");
