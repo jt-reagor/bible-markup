@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1"
+  />
+  <title>Bible Markup Stream</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <header class="toolbar">
+    <div class="left">
+      <form id="search-form">
+        <input
+          id="query"
+          type="text"
+          placeholder="Search (e.g., John 3:16-21 or 'love your enemies')"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit" title="Search">Search</button>
+      </form>
+      <div class="passage-ref" id="passageRef"></div>
+    </div>
+
+    <div class="center">
+      <div class="tool-group">
+        <button data-tool="laser" class="tool" title="Laser pointer (L)">Laser</button>
+        <button data-tool="pen" class="tool active" title="Pen (P)">Pen</button>
+        <button data-tool="highlighter" class="tool" title="Highlighter (H)">Highlighter</button>
+        <button data-tool="eraser" class="tool" title="Eraser (E)">Eraser</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Size
+          <input id="size" type="range" min="2" max="40" value="8" />
+        </label>
+        <label id="colorWrap">Color
+          <input id="color" type="color" value="#ffffff" />
+        </label>
+        <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+        <button id="clear" title="Clear all">Clear</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="tool-group">
+        <label>Font
+          <input id="fontSize" type="range" min="16" max="44" value="28" />
+        </label>
+        <button id="toggleTheme" title="Toggle theme (T)">Dark/Light</button>
+        <button id="streamMode" title="Stream Mode">Stream Mode</button>
+        <button id="save" title="Save annotations">Save</button>
+        <button id="load" title="Load annotations">Load</button>
+        <button id="exportPNG" title="Export as PNG">Export</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="page" class="page">
+      <div id="passage" class="passage"></div>
+      <canvas id="overlay"></canvas>
+      <div id="laserDot" class="laser-dot" hidden></div>
+    </div>
+  </main>
+
+  <footer class="license">
+    Scripture quotations are from The Holy Bible, English Standard Version® (ESV®),
+    copyright © 2001 by Crossway, a publishing ministry of Good News Publishers.
+    Used by permission. All rights reserved.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
