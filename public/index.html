@@ -16,7 +16,7 @@
         <input
           id="query"
           type="text"
-          placeholder="Search (e.g., John 3:16-21 or 'love your enemies')"
+          placeholder="Search (e.g., John 3:16-21)"
           autocomplete="off"
           spellcheck="false"
         />
@@ -26,39 +26,61 @@
     </div>
 
     <div class="center">
-      <div class="tool-group">
-        <button data-tool="laser" class="tool" title="Laser pointer (L)">Laser</button>
-        <button data-tool="pen" class="tool active" title="Pen (P)">Pen</button>
-        <button data-tool="highlighter" class="tool" title="Highlighter (H)">Highlighter</button>
-        <button data-tool="eraser" class="tool" title="Eraser (E)">Eraser</button>
+      <!-- Drawing tools dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">✏️ Tools</button>
+        <div class="dropdown-content">
+          <button data-tool="pen" class="tool">Pen</button>
+          <button data-tool="highlighter" class="tool">Highlighter</button>
+          <button data-tool="eraser" class="tool">Eraser</button>
+          <button data-tool="laser" class="tool">Laser</button>
+          <hr />
+          <label>Size
+            <input id="size" type="range" min="2" max="40" value="13" />
+          </label>
+          <label id="colorWrap">Color
+            <input id="color" type="color" value="#ffff00" />
+          </label>
+          <label id="opacityWrap">Opacity
+            <input id="opacity" type="range" min="0.1" max="1" step="0.05" value="0.3" />
+          </label>
+        </div>
       </div>
 
-      <div class="tool-group">
-        <label>Size
-          <input id="size" type="range" min="2" max="40" value="8" />
-        </label>
-        <label id="colorWrap">Color
-          <input id="color" type="color" value="#ffffff" />
-        </label>
-        <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
-        <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
-        <button id="clear" title="Clear all">Clear</button>
+      <!-- Edit dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">📝 Edit</button>
+        <div class="dropdown-content">
+          <button id="undo">Undo</button>
+          <button id="redo">Redo</button>
+          <button id="clear">Clear</button>
+        </div>
       </div>
-    </div>
 
-    <div class="right">
-      <div class="tool-group">
-        <label>Font
-          <input id="fontSize" type="range" min="16" max="44" value="28" />
-        </label>
-        <button id="toggleTheme" title="Toggle theme (T)">Dark/Light</button>
-        <button id="streamMode" title="Stream Mode">Stream Mode</button>
-        <button id="save" title="Save annotations">Save</button>
-        <button id="load" title="Load annotations">Load</button>
-        <button id="exportPNG" title="Export as PNG">Export</button>
+      <!-- View dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">👁 View</button>
+        <div class="dropdown-content">
+          <label>Font
+            <input id="fontSize" type="range" min="16" max="44" value="28" />
+          </label>
+          <button id="toggleTheme">Dark/Light</button>
+          <button id="streamMode">Stream Mode</button>
+        </div>
+      </div>
+
+      <!-- Session dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">💾 Session</button>
+        <div class="dropdown-content">
+          <button id="save">Save annotations</button>
+          <button id="load">Load annotations</button>
+          <button id="exportPNG">Export PNG</button>
+        </div>
       </div>
     </div>
   </header>
+
 
   <main id="stage">
     <div id="page" class="page">

@@ -8,6 +8,7 @@ const laserDot = document.getElementById("laserDot");
 
 const toolButtons = [...document.querySelectorAll(".tool")];
 const sizeInput = document.getElementById("size");
+const opacityInput = document.getElementById("opacity");
 const colorInput = document.getElementById("color");
 const undoBtn = document.getElementById("undo");
 const redoBtn = document.getElementById("redo");
@@ -21,9 +22,10 @@ const exportBtn = document.getElementById("exportPNG");
 
 // ======== App state ========
 const state = {
-  tool: "pen", // pen | highlighter | eraser | laser
+  tool: "highlighter", // pen | highlighter | eraser | laser
   size: parseInt(sizeInput.value, 10) || 8,
-  color: colorInput.value || "#ffffff",
+  color: colorInput.value || "#ffff00",
+  opacity: parseFloat(document.getElementById("opacity").value) || 0.35,
   drawing: false,
   paths: [], // for undo/redo
   redoStack: [],
@@ -61,6 +63,7 @@ function setTool(name) {
 toolButtons.forEach(b => b.addEventListener("click", () => setTool(b.dataset.tool)));
 
 sizeInput.addEventListener("input", () => (state.size = parseInt(sizeInput.value, 10)));
+opacityInput.addEventListener("input", () => state.opacity = parseFloat(opacityInput.value));
 colorInput.addEventListener("input", () => (state.color = colorInput.value));
 
 // ======== Drawing model ========
@@ -89,7 +92,7 @@ function toolStyle(path = null) {
     case "pen":
       return { strokeStyle: color, lineWidth: size, lineCap: "round", lineJoin: "round", composite: "source-over", globalAlpha: 1 };
     case "highlighter":
-      return { strokeStyle: "rgba(255,255,0,0.35)", lineWidth: Math.max(size * 2, 10), lineCap: "round", lineJoin: "round", composite: "multiply", globalAlpha: 1 };
+      return { strokeStyle: color, lineWidth: Math.max(size * 2, 10), lineCap: "round", lineJoin: "round", composite: "multiply", globalAlpha: state.opacity*0.1 };
     case "eraser":
       return { strokeStyle: "rgba(0,0,0,1)", lineWidth: Math.max(size * 2, 14), lineCap: "round", lineJoin: "round", composite: "destination-out", globalAlpha: 1 };
     default:
@@ -333,7 +336,7 @@ form.addEventListener("submit", (e) => {
 
 // Initial load
 document.addEventListener("DOMContentLoaded", () => {
-  setTool("pen");
+  setTool("highlighter");
   fetchPassage("John 3:16-21");
   resizeCanvasToContent();
 });

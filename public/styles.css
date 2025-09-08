@@ -46,6 +46,51 @@ input[type="range"] { vertical-align: middle; }
 #colorWrap { display:flex; align-items:center; gap:6px; }
 #color { width: 32px; height: 32px; padding:0; border:none; background: none; }
 
+/* Dropdown menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropbtn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--paper);
+  color: var(--fg);
+  cursor: pointer;
+}
+.dropbtn:hover {
+  border-color: var(--accent);
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; left: 0;
+  min-width: 200px;
+  background: var(--paper);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  padding: 10px;
+  z-index: 50;
+}
+.dropdown-content button,
+.dropdown-content label {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 6px 0;
+}
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+.dropdown-content hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin: 6px 0;
+}
+
+
 /* Stage */
 #stage {
   display:flex; justify-content:center; padding: 16px;
