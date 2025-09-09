@@ -1,12 +1,13 @@
 {
-  "name": "bible-markup-stream",
+  "name": "bible-markup",
   "version": "1.0.0",
   "private": true,
   "description": "Stream-friendly Bible passage viewer with freehand markup using the ESV API",
   "scripts": {
     "start": "node server.js",
     "dev": "cross-env NODE_ENV=development node server.js",
-    "electron": "electron ."
+    "electron": "electron .",
+    "package-win": "electron-packager . bible-markup --platform=win32 --arch=x64 --out=dist --overwrite"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
@@ -14,8 +15,10 @@
     "node-fetch": "^3.3.2"
   },
   "main": "main.js",
+  "type": "module",
   "devDependencies": {
     "cross-env": "^10.0.0",
-    "electron": "^38.0.0"
+    "electron": "^38.0.0",
+    "electron-packager": "^17.1.2"
   }
 }
