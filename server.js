@@ -9,6 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+console.log("Starting server...");
 const PORT = process.env.PORT || 5173;
 const ESV_TOKEN = process.env.ESV_API_TOKEN;
 
@@ -65,6 +66,8 @@ app.get("/api/passage", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`✅ Server running at http://localhost:${PORT}`);
-  console.log(`➡️  Open http://localhost:${PORT} in your browser`);
+  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Open http://localhost:${PORT} in your browser`);
 });
+
+export default app;
