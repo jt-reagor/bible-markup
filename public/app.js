@@ -291,21 +291,24 @@ exportBtn.addEventListener("click", async () => {
   a.click();
 });
 
-// ======== Fetch passage ========
+// ======== Fetch passage (via Electron IPC) ========
 let currentQuery = "";
 
 async function fetchPassage(q) {
   currentQuery = q;
   passageEl.innerHTML = `<div style="color:#888">Loading…</div>`;
   try {
-    const r = await fetch(`/api/passage?q=${encodeURIComponent(q)}`);
-    if (!r.ok) {
-      const text = await r.text();
-      throw new Error(text || "Request failed");
+    // Call the IPC bridge instead of hitting /api/passage
+    const result = await window.esv.getPassage(q);
+
+    if (!result.success) {
+      throw new Error(result.error || "Request failed");
     }
-    const data = await r.json();
+
+    const data = result.data;
     const passageText = (data.passages && data.passages[0]) || "No results.";
-    // ESV API returns HTML-like text with \n; we convert basic structure to clean HTML.
+
+    // ESV API returns text with \n; convert it into paragraphs
     const html = passageText
       .trim()
       .split("\n")
@@ -313,8 +316,10 @@ async function fetchPassage(q) {
       .join("");
 
     passageEl.innerHTML = html;
-    passageRefEl.textContent = (data.query || q);
+    passageRefEl.textContent = data.query || q;
+
     setTimeout(resizeCanvasToContent, 20);
+
     // Clear drawings on new query, comment out if you want to keep:
     state.paths = [];
     state.redoStack = [];
@@ -325,8 +330,17 @@ async function fetchPassage(q) {
 }
 
 function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[c]));
+  return s.replace(/[&<>"']/g, c =>
+    ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;",
+    }[c])
+  );
 }
+
 
 // Handle search UI
 form.addEventListener("submit", (e) => {
